@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Excel To SQL Generator</title>
+
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- GOOGLE FONT -->
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  />
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- SHEETJS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+</head>
+
+<body>
+
+  <!-- BACKGROUND -->
+  <div class="background-blur blur-1"></div>
+  <div class="background-blur blur-2"></div>
+
+
+
+  <!-- APP -->
+  <div class="app">
+
+    <!-- HEADER -->
+    <div class="hero">
+
+
+      <h1>
+        Excel To SQL Query 
+      </h1>
+
+      <!-- <p>
+        Upload Excel sheets and instantly generate
+        optimized SQL insert queries for massive datasets.
+      </p> -->
+
+    </div>
+
+
+
+
+    <!-- MAIN CARD -->
+    <div class="main-card">
+
+      <!-- TOP -->
+      <div class="top-section">
+
+        <!-- FILE -->
+        <div class="input-card">
+
+          <label>
+            Upload Excel File
+          </label>
+
+          <input
+            type="file"
+            id="excelFile"
+            accept=".xlsx,.xls"
+          />
+
+        </div>
+
+
+
+
+        <!-- SHEET -->
+        <div class="input-card">
+
+          <label>
+            Select Excel Sheet
+          </label>
+
+          <select id="sheetSelect"></select>
+
+        </div>
+
+
+
+
+        <!-- TABLE -->
+        <div class="input-card">
+
+          <label>
+            SQL Table Name
+          </label>
+
+          <select id="tableName"></select>
+
+        </div>
+
+      </div>
+
+
+
+
+
+      <!-- BUTTONS -->
+      <div class="button-group">
+
+        <button id="generateBtn">
+          Generate SQL
+        </button>
+
+        <button id="copyBtn">
+          Copy SQL
+        </button>
+
+        <button id="jumpBtn">
+          Jump To SQL
+        </button>
+
+      </div>
+
+
+
+
+
+      <!-- PREVIEW -->
+      <div class="section">
+
+        <div class="section-header">
+
+          <div>
+            <h2>Excel Preview</h2>
+            <p>
+              Live preview of uploaded sheet
+            </p>
+          </div>
+
+          <div class="sheet-count">
+            <span id="rowCount">
+              0 Rows
+            </span>
+          </div>
+
+        </div>
+
+
+
+
+        <div class="table-wrapper">
+
+          <table id="previewTable"></table>
+
+        </div>
+
+      </div>
+
+
+
+
+
+      <!-- OUTPUT -->
+      <div
+        class="section"
+        id="sqlSection"
+      >
+
+        <div class="section-header">
+
+          <div>
+            <h2>Generated SQL Queries</h2>
+
+            <p>
+              Bulk inserts + individual insert queries
+            </p>
+          </div>
+
+        </div>
+
+
+
+
+
+        <textarea
+          id="sqlOutput"
+          placeholder="Generated SQL queries will appear here..."
+        ></textarea>
+
+        <button id="topBtn">
+  Back To Top
+</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="./script.js"></script>
+
+</body>
+</html>
